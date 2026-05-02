@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dvt10vc5gnn76"]
+
+[ext_resource type="PackedScene" uid="uid://bsqbfcqnakhyw" path="res://player.tscn" id="1_itk02"]
+[ext_resource type="Texture2D" uid="uid://k7ihe8frvmlv" path="res://Texture/concrete_floor_damaged_01_diff_4k.jpg" id="2_uoqbt"]
+[ext_resource type="PackedScene" uid="uid://5bnq32x7x364" path="res://inventory_item.tscn" id="3_43o5b"]
+[ext_resource type="Texture2D" uid="uid://c5fqmrh8qa45h" path="res://Ui/inventory-background.png" id="4_3etub"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_itk02"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_uoqbt"]
+sky_material = SubResource("ProceduralSkyMaterial_itk02")
+
+[sub_resource type="Environment" id="Environment_43o5b"]
+background_mode = 2
+sky = SubResource("Sky_uoqbt")
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_itk02"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_43o5b"]
+albedo_texture = ExtResource("2_uoqbt")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3etub"]
+
+[node name="MainWorld" type="Node3D" unique_id=1074272979]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=306355963]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=226393349]
+environment = SubResource("Environment_43o5b")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1500309093]
+transform = Transform3D(427.34924, 0, 0, 0, 0.69525373, 0, 0, 0, 386.43744, 0, 0, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_itk02")
+material = SubResource("StandardMaterial3D_43o5b")
+
+[node name="InventoryItem" parent="." unique_id=1734751599 instance=ExtResource("3_43o5b")]
+transform = Transform3D(2.0507295, 0, 4.5600996, 0, 5, 0, -4.5600996, 0, 2.0507295, 16.616426, 1.752866, -13.934414)
+item_type = "Heal"
+item_name = "HealItem"
+item_texture = ExtResource("4_3etub")
+item_effect = "asd"
+
+[node name="Player" parent="." unique_id=1656768843 instance=ExtResource("1_itk02")]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 13.47727, 2.1795688, -12.992757)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1944640914]
+transform = Transform3D(3.1411777, 0, 0, 0, 3.1411777, 0, 0, 0, 3.1411777, 5.2075877, 1.737428, 0)
+use_collision = true
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="." unique_id=2061271840]
+transform = Transform3D(3.4145007, 0, 0, 0, 3.4145007, 0, 0, 0, 3.4145007, -2.455646, 2.2578108, 0)
+use_collision = true
+mesh = SubResource("CylinderMesh_3etub")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=424482872]
+transform = Transform3D(-9.072202, 0, 0, 0, -3.7518, 0, 0, 0, 0.8291917, 1.0088986, 2.652154, -11.937159)
+use_collision = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1993945854]
+transform = Transform3D(4.868293, 0, 0, 0, 8.357229, 0, 0, 0, 0.40521637, 11.315089, 5.4107704, -17.267847)
+use_collision = true
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1568828624]
+transform = Transform3D(14.19985, 0, 0, 0, 24.37639, 0, 0, 0, 1.1819363, 11.315089, 7.3537855, -9.617457)
+use_collision = true

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://5bnq32x7x364"]
+
+[ext_resource type="Texture2D" uid="uid://dge5iotwuxin6" path="res://Ui/inventory-slot.png" id="1_5b765"]
+[ext_resource type="Script" uid="uid://ct7a0i8h111vv" path="res://inventory_item.gd" id="1_gmchj"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gmchj"]
+
+[node name="InventoryItem" type="Node3D" unique_id=1734751599 groups=["items"]]
+script = ExtResource("1_gmchj")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1025885472]
+texture = ExtResource("1_5b765")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1881248559]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2054653692]
+shape = SubResource("SphereShape3D_gmchj")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

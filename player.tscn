@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bsqbfcqnakhyw"]
+
+[ext_resource type="Script" uid="uid://dj2efvet65mn7" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://bpypys4ih6qi0" path="res://inventory_ui.tscn" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://cygl5eiexmp3m" path="res://camera_spring_arm.gd" id="3_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://dn4m45a0sykyn" path="res://Character/simple_character.glb" id="4_hqtel"]
+[ext_resource type="Script" uid="uid://57s3hwecw0pd" path="res://camera_3d.gd" id="5_sweqy"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sweqy"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1656768843 groups=["Player"]]
+process_mode = 3
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1501017592]
+mesh = SubResource("CapsuleMesh_sh265")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=500933004]
+shape = SubResource("CapsuleShape3D_4flbx")
+
+[node name="InteractUI" type="CanvasLayer" parent="." unique_id=2118948740]
+visible = false
+
+[node name="Label3D" type="Label3D" parent="InteractUI" unique_id=420451744]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.5031862, 1.2749636, 0.1832614)
+text = "Press \"E\""
+
+[node name="InventoryUi" type="CanvasLayer" parent="." unique_id=1898487928]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="InventoryUi" unique_id=615192428]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23529412, 0.78039217, 0.5372549, 1)
+
+[node name="Label3D" type="Label3D" parent="InventoryUi" unique_id=1562900451]
+text = "Inventory"
+
+[node name="InventoryUi2" parent="." unique_id=1222543757 instance=ExtResource("2_onrkg")]
+visible = false
+
+[node name="Sketchfab_Scene" parent="." unique_id=1382429640 instance=ExtResource("4_hqtel")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.009621978, -0.36097622, 0.7809347)
+visible = false
+
+[node name="SpringArmPivot" type="Node3D" parent="." unique_id=1330938092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6639041, 0)
+script = ExtResource("3_i3pqv")
+
+[node name="CameraSpringArm" type="SpringArm3D" parent="SpringArmPivot" unique_id=50093009]
+shape = SubResource("SphereShape3D_sweqy")
+spring_length = 10.0
+
+[node name="SpringPosition" type="Node3D" parent="SpringArmPivot/CameraSpringArm" unique_id=1853497420]
+
+[node name="Camera3D" type="Camera3D" parent="SpringArmPivot" unique_id=742666180 node_paths=PackedStringArray("spring_arm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.492, 0, 0)
+fov = 90.0
+size = 16.0
+script = ExtResource("5_sweqy")
+spring_arm = NodePath("../CameraSpringArm/SpringPosition")
