@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b0e3s55yydgyr"]
+
+[ext_resource type="PackedScene" uid="uid://dwpktvoeg4dav" path="res://knight_character.tscn" id="1_n0qsc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n0qsc"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_dilhk"]
+sky_material = SubResource("ProceduralSkyMaterial_n0qsc")
+
+[sub_resource type="Environment" id="Environment_3mhv4"]
+background_mode = 2
+sky = SubResource("Sky_dilhk")
+tonemap_mode = 2
+
+[node name="Level1" type="Node3D" unique_id=1727845968]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1946787412]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=115530087]
+environment = SubResource("Environment_3mhv4")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=159730023]
+transform = Transform3D(20, 0, 0, 0, 0.701, 0, 0, 0, 27.064, 0, 0, 0)
+use_collision = true
+
+[node name="KnightCharacter" parent="." unique_id=2089600677 instance=ExtResource("1_n0qsc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7881198, 0.47918832, -0.9886192)

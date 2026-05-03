@@ -11,7 +11,9 @@ var direction
 @onready var spring_arm_pivot: Node3D = $SpringArmPivot
 
 #
-@onready var camera_3d: Camera3D = $SpringArmPivot/CameraSpringArm/Camera3D
+#@onready var camera_3d: Camera3D = $SpringArmPivot/CameraSpringArm/Camera3D
+@onready var camera_3d: Camera3D = $SpringArmPivot/Camera3D
+
 func _ready() -> void:
 	Inventory_Manager.set_player_refrence(self)
 
